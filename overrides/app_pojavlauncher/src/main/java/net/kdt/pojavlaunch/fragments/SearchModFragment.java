@@ -230,7 +230,9 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
     }
 
     private File uniqueFile(File directory, String displayName) {
-        String safeName = displayName.replaceAll("[\\\\/:*?\\"<>|]", "_").trim();
+        String safeName = displayName.replace('/', '_').replace('\\\\', '_')
+                .replace(':', '_').replace('*', '_').replace('?', '_')
+                .replace('"', '_').replace('<', '_').replace('>', '_').replace('|', '_').trim();
         if (safeName.isEmpty()) safeName = "imported-file";
         File target = new File(directory, safeName);
         if (!target.exists()) return target;
