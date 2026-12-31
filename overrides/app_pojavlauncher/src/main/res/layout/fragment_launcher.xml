@@ -186,6 +186,7 @@
                 android:layout_marginBottom="7dp"
                 android:background="@drawable/imba_card_blue"
                 android:text="МОДЫ  •  ТЕКСТУРЫ  •  ШЕЙДЕРЫ  •  СБОРКИ"
+                android:visibility="gone"
                 android:textColor="#FFFFFF"
                 android:textAllCaps="false" />
 
