@@ -210,7 +210,7 @@
                 android:layout_height="54dp"
                 android:layout_marginBottom="7dp"
                 android:background="@drawable/imba_card_dark"
-                android:text="Управление и раскладка"
+                android:text="BEDROCK УПРАВЛЕНИЕ"
                 android:textColor="#FFFFFF"
                 android:textAllCaps="false"
                 android:drawableStart="@drawable/ic_menu_custom_controls" />
