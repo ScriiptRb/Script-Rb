@@ -54,8 +54,6 @@ public class ImbaSkinPreviewView extends View {
                 if (skin != null && (skin.getWidth() < 64 || skin.getHeight() < 32)) skin = null;
             } catch (Exception ignored) { skin = null; }
         }
-        accessory = getContext().getSharedPreferences("imba_cosmetics", Context.MODE_PRIVATE)
-                .getString("accessory", "Нет");
     }
 
     @Override protected void onDraw(Canvas canvas) {
@@ -101,44 +99,4 @@ public class ImbaSkinPreviewView extends View {
         p.setColor(0xff243b70); c.drawRect(74, 30, 86, 38, p); c.drawRect(96, 30, 108, 38, p);
     }
 
-    private void drawAccessory(Canvas c) {
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        switch (accessory) {
-            case "Корона":
-                p.setColor(0xffffca42);
-                PathHelper.drawCrown(c, p);
-                break;
-            case "Шапка":
-                p.setColor(0xff2d9c68); c.drawRoundRect(58, 1, 122, 18, 5, 5, p);
-                p.setColor(0xffd9f3dc); c.drawRect(58, 13, 122, 19, p);
-                break;
-            case "Очки":
-                p.setColor(0xff17212b); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(4);
-                c.drawRect(66, 30, 88, 46, p); c.drawRect(92, 30, 114, 46, p);
-                c.drawLine(88, 37, 92, 37, p); p.setStyle(Paint.Style.FILL);
-                break;
-            case "Крылья":
-                p.setColor(0xff9ed9e8);
-                c.drawRoundRect(6, 94, 39, 160, 12, 12, p);
-                c.drawRoundRect(141, 94, 174, 160, 12, 12, p);
-                p.setColor(0xffd8f4fa);
-                for (int i=0;i<4;i++) { c.drawLine(12, 104+i*12, 34, 114+i*12, p); c.drawLine(146, 114+i*12, 168, 104+i*12, p); }
-                break;
-            case "Плащ":
-                p.setColor(0xff8c3d56); c.drawRect(55, 74, 125, 151, p);
-                p.setColor(0xffffd6a5); c.drawRect(82, 88, 98, 104, p);
-                break;
-            default: break;
-        }
-    }
-
-    private static final class PathHelper {
-        static void drawCrown(Canvas c, Paint p) {
-            android.graphics.Path path = new android.graphics.Path();
-            path.moveTo(58, 21); path.lineTo(58, 2); path.lineTo(75, 14);
-            path.lineTo(90, 0); path.lineTo(105, 14); path.lineTo(122, 2);
-            path.lineTo(122, 21); path.close(); c.drawPath(path, p);
-            p.setColor(0xffffefb0); c.drawRect(58, 18, 122, 25, p);
-        }
-    }
 }
