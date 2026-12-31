@@ -29,6 +29,9 @@ import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
 import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.Properties;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -59,6 +62,8 @@ public class MainMenuFragment extends Fragment {
         edit.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
         Button builds = view.findViewById(R.id.imba_builds_button);
         builds.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        Button performance = view.findViewById(R.id.imba_performance_button);
+        performance.setOnClickListener(v -> applyPerformancePreset());
         play.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
         logs.setOnClickListener(v -> shareLog(requireContext()));
         files.setOnClickListener(v -> {
@@ -91,6 +96,42 @@ public class MainMenuFragment extends Fragment {
             Uri uri = data.getData();
             requireContext().getSharedPreferences("imba_player", 0).edit().putString("skin_preview_uri", uri.toString()).apply();
             skinPreview.setSkinUri(uri);
+        }
+    }
+
+
+    private void applyPerformancePreset() {
+        try {
+            File gameDir = getCurrentProfileDirectory();
+            if (!gameDir.exists() && !gameDir.mkdirs()) throw new java.io.IOException("Cannot create game directory");
+            File optionsFile = new File(gameDir, "options.txt");
+            Properties options = new Properties();
+            if (optionsFile.isFile()) {
+                try (FileInputStream input = new FileInputStream(optionsFile)) {
+                    options.load(input);
+                }
+            }
+            // Conservative low-load preset; existing unrelated options are preserved.
+            options.setProperty("renderDistance", "6");
+            options.setProperty("simulationDistance", "4");
+            options.setProperty("maxFps", "60");
+            options.setProperty("graphicsMode", "0");
+            options.setProperty("particles", "2");
+            options.setProperty("entityShadows", "false");
+            options.setProperty("clouds", "0");
+            options.setProperty("biomeBlendRadius", "0");
+            options.setProperty("mipmapLevels", "0");
+            options.setProperty("enableVsync", "false");
+            options.setProperty("ao", "false");
+            try (FileOutputStream output = new FileOutputStream(optionsFile)) {
+                options.store(output, "IMBA Launcher performance preset");
+            }
+            Toast.makeText(requireContext(),
+                    "Оптимизация применена: дальность 6 чанков, лимит 60 FPS. Перезапусти игру.",
+                    Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), "Не удалось применить оптимизацию: " + e.getMessage(),
+                    Toast.LENGTH_LONG).show();
         }
     }
 
