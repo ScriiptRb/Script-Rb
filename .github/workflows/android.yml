@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout IMBA build configuration
+      - name: Checkout IMBA Launcher
         uses: actions/checkout@v4
 
       - name: Checkout PojavLauncher base
@@ -22,6 +22,10 @@ jobs:
           ref: v3_openjdk
           submodules: recursive
           path: pojav
+
+      - name: Apply IMBA interface
+        run: |
+          cp -R overrides/app_pojavlauncher/. pojav/app_pojavlauncher/
 
       - name: Install Java 8 toolchain
         uses: actions/setup-java@v4
@@ -37,13 +41,13 @@ jobs:
           cache: gradle
           cache-dependency-path: pojav/**/*.gradle*
 
-      - name: Build debug APK
+      - name: Build IMBA debug APK
         working-directory: pojav
         run: |
           chmod +x ./gradlew
           ./gradlew :app_pojavlauncher:assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload IMBA APK
         uses: actions/upload-artifact@v4
         with:
           name: IMBA-Launcher-debug
