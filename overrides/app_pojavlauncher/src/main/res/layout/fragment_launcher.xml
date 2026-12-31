@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragment_menu_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp"
+    android:background="@drawable/imba_home_bg">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="IMBA LAUNCHER"
+                android:textColor="#FFFFFF"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:gravity="center"
+                android:paddingTop="12dp"
+                android:paddingBottom="2dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ТВОЙ MINECRAFT. ТВОИ ПРАВИЛА."
+                android:textColor="#C8E8CE"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"
+                android:gravity="center"
+                android:paddingBottom="14dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="12dp"
+                android:background="@drawable/imba_hero_panel">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⬢"
+                    android:textColor="#B5F5A6"
+                    android:textSize="64sp"
+                    android:gravity="center" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="2"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ГОТОВ К ИГРЕ?"
+                        android:textColor="#A8D9A2"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Запускай свою сборку"
+                        android:textColor="#FFFFFF"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:paddingTop="3dp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Java Edition • Fabric • Forge"
+                        android:textColor="#C5C9C5"
+                        android:textSize="12sp"
+                        android:paddingTop="4dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="БЫСТРЫЙ ДОСТУП"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:letterSpacing="0.08"
+                android:paddingTop="18dp"
+                android:paddingBottom="8dp" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/news_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/imba_card_red"
+                android:text="Магазин и новости"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:drawableStart="@drawable/ic_menu_news" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/discord_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/imba_card_blue"
+                android:text="Сообщество"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:drawableStart="@drawable/ic_discord" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/custom_control_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/imba_card_dark"
+                android:text="Настроить управление"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:drawableStart="@drawable/ic_menu_custom_controls" />
+
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/install_jar_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/imba_card_dark"
+                android:text="Установить мод / файл .jar"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:drawableStart="@drawable/ic_menu_install_jar" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+
+                <com.kdt.mcgui.LauncherMenuButton
+                    android:id="@+id/share_logs_button"
+                    style="@style/LauncherMenuButton.Universal"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/imba_card_dark"
+                    android:text="Логи"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:drawableStart="@android:drawable/ic_menu_share" />
+
+                <com.kdt.mcgui.LauncherMenuButton
+                    android:id="@+id/open_files_button"
+                    style="@style/LauncherMenuButton.Universal"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/imba_card_dark"
+                    android:text="Папка игры"
+                    android:textColor="#FFFFFF"
+                    android:textAllCaps="false"
+                    android:drawableStart="@drawable/ic_folder" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="5dp"
+        android:background="@drawable/imba_hero_panel">
+
+        <com.kdt.mcgui.mcVersionSpinner
+            android:id="@+id/mc_version_spinner"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:drawableEnd="@drawable/spinner_arrow"
+            app:drawableEndSize="@dimen/padding_heavy"
+            app:drawableStartIntegerScaling="true"
+            app:drawableStartSize="@dimen/_36sdp"
+            app:drawableEndPadding="@dimen/_1sdp" />
+
+        <ImageButton
+            android:id="@+id/edit_profile_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/imba_card_dark"
+            android:src="@drawable/ic_edit_profile"
+            android:contentDescription="Настроить профиль" />
+    </LinearLayout>
+
+    <com.kdt.mcgui.MineButton
+        android:id="@+id/play_button"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/imba_play_button"
+        android:text="▶  ИГРАТЬ"
+        android:textColor="#102414"
+        android:textStyle="bold"
+        android:textSize="19sp"
+        android:textAllCaps="false" />
+
+</LinearLayout>
