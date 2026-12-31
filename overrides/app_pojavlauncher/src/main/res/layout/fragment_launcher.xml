@@ -55,14 +55,12 @@
                 android:padding="12dp"
                 android:background="@drawable/imba_hero_panel">
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="⬢"
-                    android:textColor="#B5F5A6"
-                    android:textSize="64sp"
-                    android:gravity="center" />
+                <ImageView
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:src="@drawable/imba_cube"
+                    android:contentDescription="IMBA pixel cube"
+                    android:scaleType="fitCenter" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -74,7 +72,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="ГОТОВ К ИГРЕ?"
+                        android:text="IMBA • JAVA EDITION"
                         android:textColor="#A8D9A2"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -82,7 +80,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Запускай свою сборку"
+                        android:text="Твоя игра начинается здесь"
                         android:textColor="#FFFFFF"
                         android:textSize="19sp"
                         android:textStyle="bold"
@@ -91,7 +89,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Java Edition • Fabric • Forge"
+                        android:text="Версии • Моды • Настройки"
                         android:textColor="#C5C9C5"
                         android:textSize="12sp"
                         android:paddingTop="4dp" />
@@ -116,7 +114,7 @@
                 android:layout_height="54dp"
                 android:layout_marginBottom="7dp"
                 android:background="@drawable/imba_card_red"
-                android:text="Магазин и новости"
+                android:text="Гайды и новости"
                 android:textColor="#FFFFFF"
                 android:textAllCaps="false"
                 android:drawableStart="@drawable/ic_menu_news" />
