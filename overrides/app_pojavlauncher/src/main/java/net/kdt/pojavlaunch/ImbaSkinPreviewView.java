@@ -42,8 +42,8 @@ public class ImbaSkinPreviewView extends View {
     }
 
     public void reload() {
-        String saved = getContext().getSharedPreferences("imba_cosmetics", Context.MODE_PRIVATE)
-                .getString("skin_uri", null);
+        String saved = getContext().getSharedPreferences("imba_player", Context.MODE_PRIVATE)
+                .getString("skin_preview_uri", null);
         if (skinUri == null && saved != null) {
             try { skinUri = Uri.parse(saved); } catch (Exception ignored) { }
         }
