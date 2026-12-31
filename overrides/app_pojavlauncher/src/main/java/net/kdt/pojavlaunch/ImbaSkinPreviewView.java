@@ -63,7 +63,6 @@ public class ImbaSkinPreviewView extends View {
         canvas.translate((getWidth() - 180f * scale) / 2f, (getHeight() - 225f * scale) / 2f);
         canvas.scale(scale, scale);
         if (skin == null) drawSteve(canvas); else drawSkin(canvas);
-        drawAccessory(canvas);
         canvas.restore();
     }
 
