@@ -26,6 +26,9 @@ import net.kdt.pojavlaunch.modloaders.modpacks.api.ModpackApi;
 import net.kdt.pojavlaunch.modloaders.modpacks.models.SearchFilters;
 import net.kdt.pojavlaunch.profiles.VersionSelectorDialog;
 import net.kdt.pojavlaunch.progresskeeper.ProgressKeeper;
+import net.kdt.pojavlaunch.prefs.LauncherPreferences;
+import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
+import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
 /** Search and install Minecraft mods from Modrinth and CurseForge. */
 public class SearchModFragment extends Fragment implements ModItemAdapter.SearchResultCallback {
@@ -84,6 +87,7 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
                     mRecyclerview.getPaddingRight(), mRecyclerview.getPaddingBottom());
         });
         mFilterButton.setOnClickListener(v -> displayFilterDialog());
+        applyCurrentGameVersion();
         searchMods(null);
     }
 
@@ -107,6 +111,20 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
             mStatusTextView.setText(R.string.search_modpack_no_result);
         }
     }
+    private void applyCurrentGameVersion() {
+        try {
+            String current = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, null);
+            if (current == null) return;
+            LauncherProfiles.load();
+            MinecraftProfile profile = LauncherProfiles.mainProfileJson.profiles.get(current);
+            if (profile != null && profile.lastVersionId != null
+                    && !MinecraftProfile.LATEST_RELEASE.equals(profile.lastVersionId)
+                    && !MinecraftProfile.LATEST_SNAPSHOT.equals(profile.lastVersionId)) {
+                mSearchFilters.mcVersion = profile.lastVersionId;
+            }
+        } catch (Exception ignored) { }
+    }
+
     private void searchMods(String name) {
         mSearchProgressBar.setVisibility(View.VISIBLE);
         mSearchFilters.name = name == null ? "" : name;
