@@ -65,7 +65,7 @@ public class MainMenuFragment extends Fragment {
         builds.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
         Button performance = view.findViewById(R.id.imba_performance_button);
         performance.setOnClickListener(v -> applyPerformancePreset());
-        play.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        play.setOnClickListener(v -> {\n            // Re-sync the game directory with the selected account immediately before launch.\n            Tools.switchDemo(Tools.isDemoProfile(v.getContext()));\n            ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);\n        });
         logs.setOnClickListener(v -> shareLog(requireContext()));
         files.setOnClickListener(v -> {
             Tools.switchDemo(Tools.isDemoProfile(v.getContext()));
