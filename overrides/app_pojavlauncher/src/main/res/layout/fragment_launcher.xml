@@ -35,7 +35,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="IMBA"
+                android:text="IMBA LAUNCHER"
                 android:textColor="#FFFFFF"
                 android:textSize="19sp"
                 android:textStyle="bold"
@@ -44,7 +44,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="JAVA EDITION"
+                android:text="MINECRAFT JAVA EDITION"
                 android:textColor="#9FCBA4"
                 android:textSize="9sp"
                 android:textStyle="bold"
@@ -202,38 +202,16 @@
                 android:textAllCaps="false"
                 android:drawableStart="@drawable/ic_menu_custom_controls" />
 
-            <LinearLayout
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/news_button"
+                style="@style/LauncherMenuButton.Universal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2">
-
-                <com.kdt.mcgui.LauncherMenuButton
-                    android:id="@+id/news_button"
-                    style="@style/LauncherMenuButton.Universal"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:background="@drawable/imba_card_dark"
-                    android:text="Гайды"
-                    android:textColor="#FFFFFF"
-                    android:textAllCaps="false"
-                    android:drawableStart="@drawable/ic_menu_news" />
-
-                <com.kdt.mcgui.LauncherMenuButton
-                    android:id="@+id/discord_button"
-                    style="@style/LauncherMenuButton.Universal"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/imba_card_dark"
-                    android:text="Сообщество"
-                    android:textColor="#FFFFFF"
-                    android:textAllCaps="false"
-                    android:drawableStart="@drawable/ic_discord" />
-            </LinearLayout>
+                android:layout_height="50dp"
+                android:background="@drawable/imba_card_dark"
+                android:text="Гайды"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false"
+                android:drawableStart="@drawable/ic_menu_news" />inearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
