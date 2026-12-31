@@ -54,10 +54,11 @@ public class MainMenuFragment extends Fragment {
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
         skinPreview = view.findViewById(R.id.imba_skin_preview);
 
-        news.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
+        news.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
         controls.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         install.setOnClickListener(v -> runInstallerWithConfirmation(false));
         modCatalog.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
+        modCatalog.setVisibility(View.GONE);
         install.setOnLongClickListener(v -> { runInstallerWithConfirmation(true); return true; });
         edit.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
         Button builds = view.findViewById(R.id.imba_builds_button);
