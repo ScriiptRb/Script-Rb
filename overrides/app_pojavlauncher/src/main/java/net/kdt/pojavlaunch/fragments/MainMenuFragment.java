@@ -13,7 +13,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.mcVersionSpinner;
@@ -60,6 +59,8 @@ public class MainMenuFragment extends Fragment {
         modCatalog.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
         install.setOnLongClickListener(v -> { runInstallerWithConfirmation(true); return true; });
         edit.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
+        Button builds = view.findViewById(R.id.imba_builds_button);
+        builds.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
         play.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
         logs.setOnClickListener(v -> shareLog(requireContext()));
         files.setOnClickListener(v -> {
@@ -72,7 +73,6 @@ public class MainMenuFragment extends Fragment {
         });
 
         Button skin = view.findViewById(R.id.imba_skin_button);
-        Button cosmetics = view.findViewById(R.id.imba_accessory_button);
         skin.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -80,7 +80,6 @@ public class MainMenuFragment extends Fragment {
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
             startActivityForResult(intent, REQUEST_SKIN);
         });
-        cosmetics.setOnClickListener(v -> showAccessoryPicker());
 
         news.setOnLongClickListener(v -> {
             Tools.swapFragment(requireActivity(), GamepadMapperFragment.class, GamepadMapperFragment.TAG, null);
@@ -88,28 +87,11 @@ public class MainMenuFragment extends Fragment {
         });
     }
 
-    private void showAccessoryPicker() {
-        String[] items = {"Нет", "Корона", "Шапка", "Очки", "Крылья", "Плащ"};
-        String current = requireContext().getSharedPreferences("imba_cosmetics", 0).getString("accessory", "Нет");
-        int selected = 0;
-        for (int i=0;i<items.length;i++) if (items[i].equals(current)) selected = i;
-        new AlertDialog.Builder(requireContext())
-                .setTitle("Аксессуары персонажа")
-                .setSingleChoiceItems(items, selected, (dialog, which) -> {
-                    String value = items[which];
-                    requireContext().getSharedPreferences("imba_cosmetics", 0).edit().putString("accessory", value).apply();
-                    skinPreview.setAccessory(value);
-                    dialog.dismiss();
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
-    }
-
     @Override public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQUEST_SKIN && resultCode == android.app.Activity.RESULT_OK && data != null && data.getData() != null) {
             Uri uri = data.getData();
-            requireContext().getSharedPreferences("imba_cosmetics", 0).edit().putString("skin_uri", uri.toString()).apply();
+            requireContext().getSharedPreferences("imba_player", 0).edit().putString("skin_preview_uri", uri.toString()).apply();
             skinPreview.setSkinUri(uri);
         }
     }
