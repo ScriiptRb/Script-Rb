@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_app"
+    android:paddingHorizontal="@dimen/fragment_padding_medium"
+    android:paddingTop="@dimen/fragment_padding_medium">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="КАТАЛОГ КОНТЕНТА"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:paddingBottom="10dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:orientation="horizontal"
+        android:weightSum="4">
+
+        <Button
+            android:id="@+id/imba_tab_mods"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="МОДЫ"
+            android:textAllCaps="false"
+            android:textSize="11sp" />
+        <Button
+            android:id="@+id/imba_tab_modpacks"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="СБОРКИ"
+            android:textAllCaps="false"
+            android:textSize="11sp" />
+        <Button
+            android:id="@+id/imba_tab_resources"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="ТЕКСТУРЫ"
+            android:textAllCaps="false"
+            android:textSize="10sp" />
+        <Button
+            android:id="@+id/imba_tab_shaders"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="ШЕЙДЕРЫ"
+            android:textAllCaps="false"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/imba_import_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="7dp"
+        android:paddingBottom="7dp">
+
+        <Button
+            android:id="@+id/imba_import_mod"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="＋ ИМПОРТ МОДА (.JAR)"
+            android:textAllCaps="false" />
+        <Button
+            android:id="@+id/imba_import_resource"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="＋ ИМПОРТ ТЕКСТУР (.ZIP)"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/imba_import_shader"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:text="＋ ИМПОРТ ШЕЙДЕРА (.ZIP)"
+            android:textAllCaps="false"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/search_mod_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/background_overlay"
+        android:padding="7dp">
+
+        <EditText
+            android:id="@+id/search_mod_edittext"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_line"
+            android:hint="Поиск модов: Sodium, Iris, Xaero..."
+            android:inputType="text"
+            android:paddingHorizontal="10dp"
+            android:textColor="#FFFFFF" />
+
+        <ImageButton
+            android:id="@+id/search_mod_filter"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_filter"
+            android:contentDescription="Фильтры" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/search_mod_progressbar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/imba_local_files"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#D7E5D8"
+        android:textSize="13sp"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/search_mod_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingTop="8dp" />
+
+    <TextView
+        android:id="@+id/search_mod_status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Здесь появятся результаты."
+        android:textColor="#D7E5D8"
+        android:gravity="center"
+        android:padding="10dp"
+        android:visibility="gone" />
+
+</LinearLayout>
