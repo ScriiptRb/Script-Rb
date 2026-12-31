@@ -41,7 +41,6 @@ public class MainMenuFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         Button news = view.findViewById(R.id.news_button);
-        Button discord = view.findViewById(R.id.discord_button);
         Button controls = view.findViewById(R.id.custom_control_button);
         Button install = view.findViewById(R.id.install_jar_button);
         Button modCatalog = view.findViewById(R.id.imba_mod_catalog_button);
@@ -53,7 +52,6 @@ public class MainMenuFragment extends Fragment {
         skinPreview = view.findViewById(R.id.imba_skin_preview);
 
         news.setOnClickListener(v -> Tools.openURL(requireActivity(), Tools.URL_HOME));
-        discord.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
         controls.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         install.setOnClickListener(v -> runInstallerWithConfirmation(false));
         modCatalog.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
