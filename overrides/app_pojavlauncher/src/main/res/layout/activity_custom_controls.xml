@@ -39,9 +39,10 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="270dp"
-        android:layout_gravity="bottom"
+        android:id="@+id/customctrl_navigation_container"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
         android:orientation="vertical"
         android:background="?attr/colorBackgroundFloating"
         android:elevation="18dp"
