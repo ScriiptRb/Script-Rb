@@ -176,6 +176,17 @@
                 android:paddingBottom="7dp" />
 
             <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/imba_mod_catalog_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginBottom="7dp"
+                android:background="@drawable/imba_card_blue"
+                android:text="КАТАЛОГ МОДОВ  •  MODRINTH / CURSEFORGE"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false" />
+
+            <com.kdt.mcgui.LauncherMenuButton
                 android:id="@+id/install_jar_button"
                 style="@style/LauncherMenuButton.Universal"
                 android:layout_width="match_parent"
