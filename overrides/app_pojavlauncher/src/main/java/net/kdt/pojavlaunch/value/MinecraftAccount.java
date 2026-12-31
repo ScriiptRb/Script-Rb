@@ -41,7 +41,7 @@ public class MinecraftAccount {
     // Offline accounts are local accounts even if their chosen username starts with "Demo.".
     // Only authenticated accounts carrying the legacy Demo. prefix are treated as demo accounts.
     public boolean isLocal() {
-        return accessToken == null || accessToken.equals("0");
+        return accessToken == null || accessToken.trim().isEmpty() || accessToken.equals("0");
     }
 
     public boolean isDemo() {
