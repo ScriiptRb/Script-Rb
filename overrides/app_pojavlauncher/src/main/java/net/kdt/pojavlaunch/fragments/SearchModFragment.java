@@ -120,7 +120,17 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
             if (profile != null && profile.lastVersionId != null
                     && !MinecraftProfile.LATEST_RELEASE.equals(profile.lastVersionId)
                     && !MinecraftProfile.LATEST_SNAPSHOT.equals(profile.lastVersionId)) {
-                mSearchFilters.mcVersion = profile.lastVersionId;
+                String selected = profile.lastVersionId;
+                if (selected.startsWith("fabric-loader-") || selected.startsWith("quilt-loader-")) {
+                    selected = selected.substring(selected.lastIndexOf('-') + 1);
+                } else if (selected.contains("-forge-")) {
+                    selected = selected.substring(0, selected.indexOf("-forge-"));
+                } else if (selected.contains("-neoforge-")) {
+                    selected = selected.substring(0, selected.indexOf("-neoforge-"));
+                } else if (selected.contains("-optifine-")) {
+                    selected = selected.substring(0, selected.indexOf("-optifine-"));
+                }
+                mSearchFilters.mcVersion = selected;
             }
         } catch (Exception ignored) { }
     }
