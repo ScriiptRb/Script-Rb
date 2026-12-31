@@ -155,6 +155,17 @@
                 android:textColor="#FFFFFF"
                 android:textAllCaps="false" />
 
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/imba_performance_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/imba_card_dark"
+                android:text="ПРИМЕНИТЬ ОПТИМИЗАЦИЮ"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false" />
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
