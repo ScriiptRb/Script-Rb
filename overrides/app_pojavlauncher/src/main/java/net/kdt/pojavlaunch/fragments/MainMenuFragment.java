@@ -45,6 +45,7 @@ public class MainMenuFragment extends Fragment {
         Button discord = view.findViewById(R.id.discord_button);
         Button controls = view.findViewById(R.id.custom_control_button);
         Button install = view.findViewById(R.id.install_jar_button);
+        Button modCatalog = view.findViewById(R.id.imba_mod_catalog_button);
         Button logs = view.findViewById(R.id.share_logs_button);
         Button files = view.findViewById(R.id.open_files_button);
         ImageButton edit = view.findViewById(R.id.edit_profile_button);
@@ -56,6 +57,7 @@ public class MainMenuFragment extends Fragment {
         discord.setOnClickListener(v -> Tools.openURL(requireActivity(), getString(R.string.discord_invite)));
         controls.setOnClickListener(v -> startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         install.setOnClickListener(v -> runInstallerWithConfirmation(false));
+        modCatalog.setOnClickListener(v -> Tools.swapFragment(requireActivity(), SearchModFragment.class, SearchModFragment.TAG, null));
         install.setOnLongClickListener(v -> { runInstallerWithConfirmation(true); return true; });
         edit.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
         play.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
