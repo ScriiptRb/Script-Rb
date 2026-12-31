@@ -86,7 +86,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="ТВОЙ ПЕРСОНАЖ"
+                    android:text="ТВОЙ ИГРОК"
                     android:textColor="#B6DDB8"
                     android:textSize="11sp"
                     android:textStyle="bold"
@@ -114,7 +114,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Настрой свой образ и отправляйся в мир"
+                    android:text="Скин предпросмотра • выбери PNG с телефона"
                     android:textColor="#BFC9C0"
                     android:textSize="11sp"
                     android:gravity="center"
@@ -134,36 +134,28 @@
                 android:paddingTop="13dp"
                 android:paddingBottom="7dp" />
 
-            <LinearLayout
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/imba_skin_button"
+                style="@style/LauncherMenuButton.Universal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="2">
+                android:layout_height="54dp"
+                android:background="@drawable/imba_card_blue"
+                android:text="СМЕНИТЬ СКИН (PNG)"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false" />
 
-                <com.kdt.mcgui.LauncherMenuButton
-                    android:id="@+id/imba_skin_button"
-                    style="@style/LauncherMenuButton.Universal"
-                    android:layout_width="0dp"
-                    android:layout_height="54dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:background="@drawable/imba_card_blue"
-                    android:text="ВЫБРАТЬ СКИН"
-                    android:textColor="#FFFFFF"
-                    android:textAllCaps="false" />
+            <com.kdt.mcgui.LauncherMenuButton
+                android:id="@+id/imba_builds_button"
+                style="@style/LauncherMenuButton.Universal"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="7dp"
+                android:background="@drawable/imba_card_dark"
+                android:text="УПРАВЛЕНИЕ СБОРКАМИ"
+                android:textColor="#FFFFFF"
+                android:textAllCaps="false" />
 
-                <com.kdt.mcgui.LauncherMenuButton
-                    android:id="@+id/imba_accessory_button"
-                    style="@style/LauncherMenuButton.Universal"
-                    android:layout_width="0dp"
-                    android:layout_height="54dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/imba_card_dark"
-                    android:text="АКСЕССУАРЫ"
-                    android:textColor="#FFFFFF"
-                    android:textAllCaps="false" />
-            </LinearLayout>            <TextView
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="ИГРОВОЙ ЦЕНТР"
