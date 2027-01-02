@@ -21,16 +21,8 @@ public abstract class MinecraftClientMixin {
     @Inject(method = "getFramerateLimit", at = @At("RETURN"), cancellable = true)
     private void turbo$fpsLimit(CallbackInfoReturnable<Integer> cir) {
         var cfg = KarateshTurboMod.CONFIG;
-        if (cfg == null || !cfg.adaptiveFpsCap) return;
-        MinecraftClient self = (MinecraftClient) (Object) this;
+        if (cfg == null || !cfg.adaptiveFpsCap || cfg.activeFpsCap <= 0) return;
         int vanillaLimit = cir.getReturnValue();
-        if (!self.getWindow().isFocused()) {
-            int bg = Math.max(1, cfg.backgroundFpsCap);
-            cir.setReturnValue(vanillaLimit > 0 ? Math.min(vanillaLimit, bg) : bg);
-            return;
-        }
-        if (cfg.activeFpsCap > 0) {
-            cir.setReturnValue(vanillaLimit > 0 ? Math.min(vanillaLimit, cfg.activeFpsCap) : cfg.activeFpsCap);
-        }
+        cir.setReturnValue(vanillaLimit > 0 ? Math.min(vanillaLimit, cfg.activeFpsCap) : cfg.activeFpsCap);
     }
 }
