@@ -1,0 +1,36 @@
+name: Build Karatesh Turbo JAR
+on:
+  push:
+    branches: [karatesh-turbo-jar-build]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Extract mod project
+        run: |
+          test -f karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip
+          mkdir mod-project
+          unzip -q karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip -d mod-project
+          test -f mod-project/build.gradle
+      - name: Build remapped JAR
+        working-directory: mod-project
+        run: gradle remapJar --no-daemon
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: karatesh-turbo-1-21-11-m3-v1.2.3
+          path: mod-project/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
