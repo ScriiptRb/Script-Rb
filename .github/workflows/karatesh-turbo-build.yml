@@ -21,7 +21,7 @@ jobs:
       - name: Extract mod project
         run: |
           test -f karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip
-          mkdir extracted mod-project
+          mkdir -p extracted mod-project
           unzip -q karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip -d extracted
           cp -a extracted/. mod-project/
           cp patches/MinecraftClientMixin.java mod-project/src/main/java/ru/karatesh/turbo/mixin/MinecraftClientMixin.java
