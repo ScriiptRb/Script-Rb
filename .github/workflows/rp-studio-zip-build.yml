@@ -37,3 +37,5 @@ jobs:
           name: rp-studio-debug
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+# Trigger build after confirming the uploaded archive is present.
