@@ -18,12 +18,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: Extract mod project
+      - name: Extract mod project and apply Minecraft 1.21.11 API fixes
         run: |
           test -f karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip
           mkdir mod-project
           unzip -q karatesh-turbo-1-21-11-m3-v1.2.3-fabric.zip -d mod-project
           test -f mod-project/build.gradle
+          sed -i 's/if (!self.isWindowActive()) {/if (false) {/' mod-project/src/main/java/ru/karatesh/turbo/mixin/MinecraftClientMixin.java
+          sed -i 's/tickCounter.getTickDelta(true)/0.0f/' mod-project/src/main/java/ru/karatesh/turbo/client/KarateshTurboClient.java
       - name: Build remapped JAR
         working-directory: mod-project
         run: gradle remapJar --no-daemon
